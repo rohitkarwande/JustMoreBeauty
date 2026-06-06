@@ -1,0 +1,130 @@
+.processSection {
+  background-color: var(--surface-light);
+  color: var(--foreground);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background gradient accent */
+.processSection::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 50%;
+  height: 50%;
+  background: radial-gradient(circle, rgba(216,27,138,0.05) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.timeline {
+  position: relative;
+  max-width: 800px;
+  margin: 4rem auto 0;
+  padding: 2rem 0;
+}
+
+/* Vertical line */
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50px;
+  width: 2px;
+  background: rgba(0,0,0,0.06);
+}
+
+@media (min-width: 768px) {
+  .timeline::before {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+.timelineItem {
+  position: relative;
+  margin-bottom: 4rem;
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease;
+}
+
+.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (min-width: 768px) {
+  .timelineItem {
+    justify-content: space-between;
+  }
+  .timelineItem:nth-child(even) {
+    flex-direction: row-reverse;
+  }
+}
+
+.timelineIcon {
+  position: absolute;
+  left: 50px;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 50px;
+  background: white;
+  border: 2px solid var(--primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  z-index: 2;
+  box-shadow: 0 4px 12px rgba(216, 27, 138, 0.15);
+}
+
+@media (min-width: 768px) {
+  .timelineIcon {
+    left: 50%;
+  }
+}
+
+.timelineContent {
+  width: calc(100% - 90px);
+  margin-left: 90px;
+  background: white;
+  padding: 2rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.4s var(--ease-luxury), box-shadow 0.4s ease;
+}
+
+.timelineContent:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(216, 27, 138, 0.2);
+}
+
+@media (min-width: 768px) {
+  .timelineContent {
+    width: calc(50% - 40px);
+    margin-left: 0;
+  }
+}
+
+.timelineTitle {
+  font-size: var(--text-md);
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+  font-family: var(--font-heading);
+}
+
+.timelineDesc {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}

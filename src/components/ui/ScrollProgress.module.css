@@ -1,0 +1,23 @@
+.track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 10000;
+  background: transparent;
+}
+
+.bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--secondary), var(--primary-light));
+  background-size: 200% 100%;
+  animation: shiftGradient 3s linear infinite;
+  transition: width 0.1s linear;
+  box-shadow: 0 0 8px var(--glow-primary);
+}
+
+@keyframes shiftGradient {
+  0%   { background-position: 0% 0%;    }
+  100% { background-position: 200% 0%;  }
+}
